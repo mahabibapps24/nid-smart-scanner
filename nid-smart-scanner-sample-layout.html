@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NID Smart Scanner Plus</title>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<style>
+:root{--g:#07966e;--dark:#172235;--muted:#667085;--line:#e1e7ed;--bg:#f3f6f9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--dark);font-family:system-ui,"Noto Sans Bengali",sans-serif}header{background:#fff;border-bottom:1px solid var(--line);padding:13px max(16px,calc((100% - 1000px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}.logo{background:var(--g);color:#fff;border-radius:12px;padding:9px 12px}.wrap{max-width:1000px;margin:22px auto;padding:0 15px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:19px;margin-bottom:17px;box-shadow:0 4px 18px #15243b08}h1{font-size:23px;margin:0 0 7px}h2{font-size:19px;margin:0 0 12px}p{color:var(--muted);line-height:1.6;margin:7px 0}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0 8px}button,.pick{border:0;border-radius:10px;padding:11px 15px;background:var(--g);color:#fff;font-weight:700;font-size:14px;cursor:pointer;display:inline-block}button.dark,.pick.dark{background:#202b3d}button.pale{background:#e8f5f0;color:#087653}button.red{background:#fff0f0;color:#b42318}button:disabled{opacity:.45;cursor:wait}input[type=file]{display:none}.hint{font-size:12px}.progress{height:8px;background:#e8edf1;border-radius:20px;overflow:hidden;margin-top:12px}.bar{height:100%;width:0;background:var(--g);transition:width .2s}#status{font-size:13px;color:#087653;min-height:20px;margin-top:8px}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.stat{background:#f4f8f7;border-radius:10px;padding:8px 12px;font-size:13px}.item{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}.itemtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}.person{display:flex;align-items:center;gap:10px;min-width:0}.thumb{width:66px;height:48px;object-fit:cover;border-radius:7px;border:1px solid var(--line)}.badge{font-size:11px;background:#e8f5f0;color:#087653;padding:5px 9px;border-radius:30px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field label{display:block;font-size:12px;color:#596273;margin-bottom:4px}.fieldrow{display:flex;gap:6px;align-items:stretch}.fieldrow input{flex:1;min-width:0;width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:14px;background:#fcfdff}.fieldrow button{padding:8px 10px;font-size:12px;white-space:nowrap;flex-shrink:0}.field input:focus{outline:2px solid #a8e1ce;border-color:var(--g)}.itemtools{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}.itemtools button{padding:8px 11px;font-size:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f9fb;padding:10px;border-radius:8px;font-size:12px}.notice{background:#fff8e7;border:1px solid #f2dfaa;border-radius:10px;padding:10px;font-size:12px;color:#694f12}footer{max-width:1000px;margin:auto;padding:0 15px 28px;color:#667085;font-size:12px}@media(max-width:620px){.grid{grid-template-columns:1fr}.wrap{margin:13px auto}.card{padding:14px}header{padding:11px 14px}.brand{font-size:16px}h1{font-size:20px}}
+</style></head>
+<body>
+<header><div class="brand"><span class="logo">▤</span>NID Smart Scanner Plus</div><button class="pale" id="csvBtn" disabled>⬇ CSV</button></header>
+<main class="wrap">
+<section class="card">
+<h1>NID কার্ডের সামনের অংশ স্ক্যান করুন</h1>
+<p>NID কার্ডের সামনের পাশের ছবি নির্বাচন করুন। নমুনা কার্ডের মতো কার্ডটি ফ্রেমের প্রায় পুরোটা জুড়ে রাখুন, চারপাশের পটভূমি কম রাখুন এবং ছবি সোজা তুলুন। স্ক্যান শেষে তথ্যগুলো নিজে যাচাই ও সংশোধন করুন।</p>
+<div class="notice">গুরুত্বপূর্ণ: এটি পরীক্ষামূলক OCR। ছবি ঝাপসা, কাত বা ছোট হলে বাংলা/ইংরেজি তথ্য ভুল বা ফাঁকা আসতে পারে। এটি সরকারি NID ডাটাবেসে প্রবেশ করে না।</div>
+<div class="actions"><label class="pick" for="files">▧ একাধিক ছবি নির্বাচন</label><input id="files" type="file" accept="image/*" multiple><label class="pick dark" for="camera">◎ ক্যামেরা দিয়ে ছবি তুলুন</label><input id="camera" type="file" accept="image/*" capture="environment"><button class="pale" id="scanBtn">▶ নির্বাচিত ছবি স্ক্যান</button><button class="red" id="clearBtn">সব মুছুন</button></div>
+<div class="hint" id="fileInfo">কোনো ছবি নির্বাচন করা হয়নি।</div><div class="progress"><div class="bar" id="bar"></div></div><div id="status">প্রস্তুত।</div>
+<div class="stats"><div class="stat">ছবি: <b id="count">0</b></div><div class="stat">স্ক্যান: <b id="done">0</b></div><div class="stat">বাকি: <b id="remain">0</b></div></div>
+<p class="hint">দ্রুত স্ক্যান: OCR ইঞ্জিন একবার চালু হলে একই পেজে পরের ছবিগুলো দ্রুত প্রসেস হবে। পরামর্শ: কার্ডটি পুরো ফ্রেমে রাখুন, আলো যেন প্রতিফলিত না হয় এবং লেখা স্পষ্ট থাকে। একবারে ১–৩টি ছবি দিয়ে পরীক্ষা করুন। প্রথমবার ভাষার ডেটা ডাউনলোড হওয়ায় সময় বেশি লাগতে পারে।</p>
+</section>
+<section class="card"><h2>স্ক্যান করা তথ্য</h2><div id="results"><p>এখনো কোনো তথ্য নেই।</p></div></section>
+</main>
+<footer>গোপনীয়তা: ছবি ও OCR ফলাফল আপনার ব্রাউজারেই প্রসেস হয়; এই অ্যাপের নিজস্ব সার্ভারে পাঠানো হয় না। Tesseract OCR লাইব্রেরি ও ভাষার ডেটা CDN থেকে লোড হয়, তাই ইন্টারনেট প্রয়োজন। সংবেদনশীল তথ্য ব্যবহারের আগে প্রয়োজনীয় অনুমোদন ও নিরাপত্তা নিশ্চিত করুন।</footer>
+<script>
+const fields=[['name_bn','নাম (বাংলা)'],['name_en','Name (English)'],['father_bn','পিতার নাম (বাংলা)'],['father_en','Father Name (English)'],['mother_bn','মাতার নাম (বাংলা)'],['mother_en','Mother Name (English)'],['dob','জন্ম তারিখ'],['nid','NID নম্বর']];
+let selected=[],records=[],busy=false,worker=null;
+const $=id=>document.getElementById(id),fileInput=$('files'),cameraInput=$('camera');
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function setStats(){ $('count').textContent=selected.length;$('done').textContent=records.length;$('remain').textContent=Math.max(0,selected.length-records.length);$('csvBtn').disabled=!records.length;}
+function addFiles(list){const incoming=Array.from(list).filter(f=>f.type.startsWith('image/'));selected.push(...incoming);$('fileInfo').textContent=selected.length?selected.map(f=>f.name).join(' • '):'কোনো ছবি নির্বাচন করা হয়নি।';setStats();}
+fileInput.onchange=e=>{addFiles(e.target.files);fileInput.value='';};cameraInput.onchange=e=>{addFiles(e.target.files);cameraInput.value='';};
+async function prepareImage(file){
+  const bmp=await createImageBitmap(file);
+  // Sample NID layout: card nearly fills the frame. Trim outer background,
+  // then upscale for OCR. Ask users to keep the full card inside the photo.
+  const sx=Math.round(bmp.width*.035), sy=Math.round(bmp.height*.045);
+  const sw=Math.round(bmp.width*.93), sh=Math.round(bmp.height*.91);
+  const max=1900, scale=Math.min(2,max/Math.max(sw,sh));
+  const c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(sw*scale)); c.height=Math.max(1,Math.round(sh*scale));
+  const x=c.getContext('2d',{willReadFrequently:true});
+  x.imageSmoothingEnabled=true; x.imageSmoothingQuality='high';
+  x.drawImage(bmp,sx,sy,sw,sh,0,0,c.width,c.height); bmp.close?.();
+  const im=x.getImageData(0,0,c.width,c.height),d=im.data;
+  for(let p=0;p<d.length;p+=4){
+    const g=.299*d[p]+.587*d[p+1]+.114*d[p+2];
+    const v=Math.max(0,Math.min(255,(g-128)*1.22+128));
+    d[p]=d[p+1]=d[p+2]=v;
+  }
+  x.putImageData(im,0,0);
+  return await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(new Error('ছবি প্রস্তুত করা যায়নি')),'image/png'));
+}
+function cleanLine(s){return s.replace(/[|¦]/g,' ').replace(/\s+/g,' ').replace(/^[\s:：-]+|[\s:：-]+$/g,'').trim();}
+function findLabel(lines,patterns){
+  for(let i=0;i<lines.length;i++){
+    const line=cleanLine(lines[i]); const p=patterns.find(re=>re.test(line)); if(!p)continue;
+    let value=cleanLine(line.replace(p,' '));
+    // Remove OCR'd label fragments left at the beginning of the value.
+    value=value.replace(/^(?:নাম|পিতা|পিতাঃ|পিতার|মাতা|মাতাঃ|মাতার|name|father|mother|date of birth|জন্ম তারিখ)\s*[:：.-]?\s*/i,'').trim();
+    if(value.length>=2)return value;
+    if(lines[i+1]&&cleanLine(lines[i+1]).length>=2)return cleanLine(lines[i+1]);
+  }
+  return '';
+}
+function extract(text){const lines=text.split(/\r?\n/).map(cleanLine).filter(Boolean);const all=lines.join('\n');const bnName=findLabel(lines,[/নাম\s*\(?বাংলা\)?/i,/^নাম\b/i]);const enName=findLabel(lines,[/name\s*\(?english\)?/i,/^name\b/i]);const fatherBn=findLabel(lines,[/পিতার?\s*নাম/i,/পিতা\b/i]);const fatherEn=findLabel(lines,[/father(?:'s)?\s*name/i,/^father\b/i]);const motherBn=findLabel(lines,[/মাতার?\s*নাম/i,/মাতা\b/i]);const motherEn=findLabel(lines,[/mother(?:'s)?\s*name/i,/^mother\b/i]);const dob=findLabel(lines,[/জন্ম\s*তারিখ/i,/date\s*of\s*birth/i,/^dob\b/i])||((all.match(/\b(?:0?[1-9]|[12]\d|3[01])[\/.\-](?:0?[1-9]|1[0-2])[\/.\-](?:19|20)?\d{2}\b/)||[])[0]||'');let nid=findLabel(lines,[/(?:national\s*id|nid|id\s*no\.?|নং|পরিচয়পত্র\s*নম্বর)/i]);if(nid){nid=(nid.match(/\d[\d\s-]{7,20}/)||[])[0]||nid;}if(!nid){const candidates=all.match(/(?:\d[\s-]?){10,17}/g)||[];nid=candidates.map(s=>s.replace(/\D/g,'')).find(s=>[10,13,17].includes(s.length))||'';}return{name_bn:bnName,name_en:enName,father_bn:fatherBn,father_en:fatherEn,mother_bn:motherBn,mother_en:motherEn,dob:cleanLine(dob),nid:String(nid).replace(/\D/g,'')};}
+function render(){const out=$('results');out.innerHTML='';if(!records.length){out.innerHTML='<p>এখনো কোনো তথ্য নেই।</p>';setStats();return;}records.forEach((r,i)=>{const d=document.createElement('article');d.className='item';const preview=r.preview?`<img class="thumb" src="${r.preview}">`:'';d.innerHTML=`<div class="itemtop"><div class="person">${preview}<div><b>#${i+1} — ${esc(r.fileName)}</b><div class="hint">প্রতিটি তথ্য সম্পাদনা করা যাবে</div></div></div><span class="badge">${r.error?'ত্রুটি':'OCR সম্পন্ন'}</span></div><div class="grid">${fields.map(([k,l])=>`<div class="field"><label>${l}</label><div class="fieldrow"><input data-i="${i}" data-k="${k}" value="${esc(r[k]||'')}" autocomplete="off"><button class="pale" type="button" data-copy-field="${i}" data-key="${k}">কপি</button></div></div>`).join('')}</div><div class="itemtools"><button class="pale" data-copy="${i}">তথ্য কপি</button><button class="red" data-del="${i}">এই রেকর্ড মুছুন</button></div><details style="margin-top:10px"><summary>OCR-এর মূল লেখা / ত্রুটির বিবরণ</summary><pre>${esc(r.raw||r.error||'কোনো লেখা পাওয়া যায়নি')}</pre></details>`;out.appendChild(d);});out.querySelectorAll('input').forEach(el=>el.oninput=e=>records[+e.target.dataset.i][e.target.dataset.k]=e.target.value);out.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const r=records.splice(+b.dataset.del,1)[0];if(r.preview)URL.revokeObjectURL(r.preview);render();});out.querySelectorAll('[data-copy-field]').forEach(b=>b.onclick=async()=>{const r=records[+b.dataset.copyField],value=r[b.dataset.key]||'';if(!value){$('status').textContent='এই ঘরে কপি করার মতো তথ্য নেই।';return;}try{await navigator.clipboard.writeText(value);b.textContent='কপি হয়েছে';$('status').textContent='তথ্য কপি হয়েছে।';setTimeout(()=>b.textContent='কপি',1400);}catch{$('status').textContent='কপি করা যায়নি; ব্রাউজারের অনুমতি দিন।';}});out.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const r=records[+b.dataset.copy],txt=fields.map(([k,l])=>l+': '+(r[k]||'')).join('\n');try{await navigator.clipboard.writeText(txt);$('status').textContent='তথ্য কপি হয়েছে।';}catch{$('status').textContent='কপি করা যায়নি; ব্রাউজারের অনুমতি দিন।';}});setStats();}
+async function getWorker(){
+  if(worker)return worker;
+  $('status').textContent='OCR ইঞ্জিন ও বাংলা-ইংরেজি ভাষা প্রস্তুত হচ্ছে...';
+  worker=await Tesseract.createWorker('ben+eng',1,{
+    logger:m=>{
+      if(m.status==='loading tesseract core')$('status').textContent='OCR ইঞ্জিন লোড হচ্ছে...';
+      else if(m.status==='loading language traineddata')$('status').textContent='বাংলা ও ইংরেজি ভাষার ডেটা ডাউনলোড হচ্ছে...';
+      else if(m.status==='recognizing text' && m.progress!=null)$('status').textContent='লেখা শনাক্ত হচ্ছে: '+Math.round(m.progress*100)+'%';
+    }
+  });
+  // A single reusable worker keeps subsequent scans quicker.
+  await worker.setParameters({tessedit_pageseg_mode:Tesseract.PSM.AUTO});
+  return worker;
+}
+$('scanBtn').onclick=async()=>{if(busy||!selected.length)return;busy=true;$('scanBtn').disabled=true;$('clearBtn').disabled=true;const start=records.length,total=selected.length;try{const w=await getWorker();for(let i=start;i<total;i++){const f=selected[i];$('status').textContent=`${i+1}/${total}: ${f.name} স্ক্যান হচ্ছে...`;try{const img=await prepareImage(f);const {data}=await w.recognize(img);const parsed=extract(data.text||'');const preview=URL.createObjectURL(f);records.push({fileName:f.name,...parsed,raw:data.text||'OCR কোনো লেখা শনাক্ত করতে পারেনি।',preview});if(!data.text?.trim())records.at(-1).error='ছবি থেকে কোনো লেখা শনাক্ত হয়নি।';}catch(err){records.push({fileName:f.name,raw:'',error:String(err?.message||err)});$('status').textContent='স্ক্যান ত্রুটি: '+String(err?.message||err);}render();$('bar').style.width=Math.round(((i+1)/total)*100)+'%';}const failed=records.filter(r=>r.error).length;$('status').textContent=`প্রক্রিয়া শেষ। ${records.length}টি রেকর্ড; ${failed}টিতে ত্রুটি/লেখা পাওয়া যায়নি। প্রতিটি তথ্য যাচাই করুন।`;}catch(err){$('status').textContent='OCR চালু করা যায়নি: '+String(err?.message||err)+'. ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';if(worker){try{await worker.terminate();}catch{}worker=null;}}finally{busy=false;$('scanBtn').disabled=false;$('clearBtn').disabled=false;setStats();}};
+$('clearBtn').onclick=async()=>{if(busy)return;records.forEach(r=>{if(r.preview)URL.revokeObjectURL(r.preview)});records=[];selected=[];$('bar').style.width='0%';$('fileInfo').textContent='কোনো ছবি নির্বাচন করা হয়নি।';$('status').textContent='সব তথ্য মুছে ফেলা হয়েছে।';render();};
+$('csvBtn').onclick=()=>{const headers=['ফাইলের নাম',...fields.map(f=>f[1])],keys=['fileName',...fields.map(f=>f[0])],q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[headers,...records.map(r=>keys.map(k=>r[k]||''))].map(row=>row.map(q).join(',')).join('\r\n');const u=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='nid_scanner_data.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
+setStats();
+</script></body></html>
